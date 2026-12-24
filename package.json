@@ -1,12 +1,28 @@
 {
   "name": "easyeda-local-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Local MCP and CLI adapter for the native EasyEDA Pro / JLCEDA Pro v4 command line",
   "type": "module",
   "license": "MIT",
-  "bin": { "easyeda-local": "src/cli.js" },
-  "files": ["src", "examples", "README.md", "LICENSE", "SECURITY.md"],
-  "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test", "mcp": "node src/cli.js mcp" },
-  "dependencies": { "@modelcontextprotocol/sdk": "^1.32.2", "zod": "^4.6.7" }
+  "bin": {
+    "easyeda-local": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "mcp": "node src/cli.js mcp"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
 }
