@@ -9,12 +9,26 @@ A small, MIT-licensed CLI and stdio MCP adapter for the **native EasyEDA Pro / J
 
 This is an independent adapter, not an EasyEDA product. EasyEDA's native CLI already includes its own MCP server (`--mcp stdio`). Use that directly if you prefer. This adapter adds a consistent seven-tool interface, shell-free invocation, connection checks, explicit native exit-code checks, and file evidence checks.
 
+**[Release downloads](https://github.com/sergiudanstan/easyeda-local-mcp/releases)** · [MCP configuration](#mcp-configuration) · [Verification boundaries](#verification-boundaries) · [Security policy](SECURITY.md)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Trusted MCP client or CLI] --> B[Local Node adapter]
+  B --> C[Installed native editor CLI]
+  C --> D[Local EasyEDA Pro session]
+  B --> E[Evidence JSON and file checks]
+```
+
+The adapter runs through a trusted native editor session. It does not sandbox JavaScript, certify a PCB or replace electrical design validation. Use disposable copies for changes and native evidence review; no live editor is needed for the automated test suite.
+
 ## Install
 
 Install an official desktop release with native CLI support, then install Node.js 22 or newer.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm link
 ```
 
